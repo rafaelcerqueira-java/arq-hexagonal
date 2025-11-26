@@ -57,3 +57,44 @@ func TestProduct_IsValid(t *testing.T) {
 	_, err = product.IsValid()
 	require.Equal(t, "the price must be greater or equal zero", err.Error())
 }
+
+
+func TestProduct_GetId(t *testing.T) {
+	product := application.Product{}
+	product.ID = uuid.NewV4().String()
+	product.Name = "hello"
+	product.Status = application.DISABLED
+	product.Price = 10
+
+	require.Equal(t, product.ID, product.GetID())
+}
+
+func TestProduct_GetName(t *testing.T) {
+	product := application.Product{}
+	product.ID = uuid.NewV4().String()
+	product.Name = "Hello"
+	product.Status = application.DISABLED
+	product.Price = 10
+	
+	require.Equal(t, product.Name, product.GetName())
+}
+
+func TestProduct_GetStatus(t *testing.T) {
+	product := application.Product{}
+	product.ID = uuid.NewV4().String()
+	product.Name = "hello"
+	product.Status = application.DISABLED
+	product.Price = 10
+
+	require.Equal(t, product.Status, product.GetStatus())
+}
+
+func TestProduct_GetPrice(t *testing.T) {
+	product := application.Product{}
+	product.ID = uuid.NewV4().String()
+	product.Name = "hello"
+	product.Status = application.DISABLED
+	product.Price = 10
+
+	require.Equal(t, product.Price, product.GetPrice())
+}
